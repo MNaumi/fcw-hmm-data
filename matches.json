@@ -157,7 +157,9 @@
     "opponent": "Stade Lausanne-Ouchy",
     "date": "2026-12-05T18:00:00+01:00",
     "isHome": false,
-    "competition": "Challenge League"
+    "competition": "Challenge League",
+    "homeScore": 0,
+    "awayScore": 2
   },
   {
     "id": "A0000017-0000-0000-0000-000000000017",
