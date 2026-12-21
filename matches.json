@@ -178,5 +178,149 @@
     "competition": "Challenge League",
     "homeScore": 0,
     "awayScore": 2
+  },
+  {
+    "id": "ACF113FA-F887-5E58-AC12-27385202214E",
+    "opponent": "FC Wil",
+    "date": "2027-01-23T14:00:00+01:00",
+    "isHome": true,
+    "competition": "Challenge League",
+    "round": 19
+  },
+  {
+    "id": "639800F0-C486-5191-8BFF-A27B3D2AA86B",
+    "opponent": "Étoile Carouge",
+    "date": "2027-01-29T20:15:00+01:00",
+    "isHome": false,
+    "competition": "Challenge League",
+    "round": 20
+  },
+  {
+    "id": "52680A80-D5FB-5954-B35B-EB84B47913FF",
+    "opponent": "Yverdon Sport",
+    "date": "2027-02-05T20:15:00+01:00",
+    "isHome": true,
+    "competition": "Challenge League",
+    "round": 21
+  },
+  {
+    "id": "9C332792-1E0F-56CD-BF4C-92CAE3655FB9",
+    "opponent": "Rapperswil-Jona",
+    "date": "2027-02-12T20:15:00+01:00",
+    "isHome": false,
+    "competition": "Challenge League",
+    "round": 22
+  },
+  {
+    "id": "A31A10A8-C059-51A4-9E8A-D37FEA918324",
+    "opponent": "SC Kriens",
+    "date": "2027-02-20T18:00:00+01:00",
+    "isHome": false,
+    "competition": "Challenge League",
+    "round": 23
+  },
+  {
+    "id": "E55503A1-885A-58C9-8CBC-B57E52982D4A",
+    "opponent": "FC Aarau",
+    "date": "2027-02-26T20:15:00+01:00",
+    "isHome": true,
+    "competition": "Challenge League",
+    "round": 24
+  },
+  {
+    "id": "8CBC5E63-89AB-580F-B03C-C3CA62D8A213",
+    "opponent": "Stade Nyonnais",
+    "date": "2027-03-05T19:30:00+01:00",
+    "isHome": false,
+    "competition": "Challenge League",
+    "round": 25
+  },
+  {
+    "id": "E5B8ACDD-D2AE-5E68-9D45-B741C42BE38E",
+    "opponent": "Stade Lausanne-Ouchy",
+    "date": "2027-03-12T20:15:00+01:00",
+    "isHome": true,
+    "competition": "Challenge League",
+    "round": 26
+  },
+  {
+    "id": "7F0DA453-0D92-5C68-ADA5-DB7DCEC0B21A",
+    "opponent": "Neuchâtel Xamax",
+    "date": "2027-03-19T20:15:00+01:00",
+    "isHome": true,
+    "competition": "Challenge League",
+    "round": 27
+  },
+  {
+    "id": "802A495C-6DFB-54BE-A109-0115D3775CD0",
+    "opponent": "FC Aarau",
+    "date": "2027-04-03T16:00:00+02:00",
+    "isHome": false,
+    "competition": "Challenge League",
+    "round": 28
+  },
+  {
+    "id": "6FF6650C-CE8A-533A-9B71-72F840042DAC",
+    "opponent": "Étoile Carouge",
+    "date": "2027-04-10T16:00:00+02:00",
+    "isHome": true,
+    "competition": "Challenge League",
+    "round": 29
+  },
+  {
+    "id": "B90849F5-6984-5BBB-A7F9-6D774E56F1DD",
+    "opponent": "Stade Lausanne-Ouchy",
+    "date": "2027-04-17T16:00:00+02:00",
+    "isHome": false,
+    "competition": "Challenge League",
+    "round": 30
+  },
+  {
+    "id": "6AFD75B4-E600-5355-A169-E90BC9D0DDBA",
+    "opponent": "Rapperswil-Jona",
+    "date": "2027-04-24T16:00:00+02:00",
+    "isHome": true,
+    "competition": "Challenge League",
+    "round": 31
+  },
+  {
+    "id": "3C30BAB2-04F7-560F-BC6E-009FC78DCA0B",
+    "opponent": "Yverdon Sport",
+    "date": "2027-05-01T16:00:00+02:00",
+    "isHome": false,
+    "competition": "Challenge League",
+    "round": 32
+  },
+  {
+    "id": "8256A927-C25F-5E96-8C04-5CCA36D15899",
+    "opponent": "FC Wil",
+    "date": "2027-05-08T16:00:00+02:00",
+    "isHome": false,
+    "competition": "Challenge League",
+    "round": 33
+  },
+  {
+    "id": "ACB68C33-0DAE-51F4-ACBD-C9EC68BCE3D1",
+    "opponent": "SC Kriens",
+    "date": "2027-05-15T16:00:00+02:00",
+    "isHome": true,
+    "competition": "Challenge League",
+    "round": 34
+  },
+  {
+    "id": "7995CFB3-299F-5380-A431-99CA69EFB808",
+    "opponent": "Neuchâtel Xamax",
+    "date": "2027-05-21T16:00:00+02:00",
+    "isHome": false,
+    "competition": "Challenge League",
+    "round": 35
+  },
+  {
+    "id": "958EF00F-F01D-5987-A271-DC0AFF35CB75",
+    "opponent": "Stade Nyonnais",
+    "date": "2027-05-28T16:00:00+02:00",
+    "isHome": true,
+    "competition": "Challenge League",
+    "round": 36
   }
 ]
