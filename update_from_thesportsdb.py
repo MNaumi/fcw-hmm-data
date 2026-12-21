@@ -87,6 +87,8 @@ def event_to_match(event):
     }
     if tbd:
         match["timeTBD"] = True
+    if str(event.get("intRound") or "").isdigit():
+        match["round"] = int(event["intRound"])
     if (event.get("strStatus") in FINAL_STATUSES
             and event.get("intHomeScore") is not None
             and event.get("intAwayScore") is not None):
@@ -126,10 +128,21 @@ def _new_id(match):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, key)).upper()
 
 
+def _half(m):
+    """Saisonhälfte eines Ligaspiels (36 Runden, ab Runde 19 die zweite).
+    Die Rundennummer geht vor, damit ein Nachholspiel im Frühling zur ersten
+    Hälfte zählt; ohne Nummer entscheidet das Datum (Juli-Dezember = erste)."""
+    if m.get("competition") != "Challenge League":
+        return 0
+    if m.get("round"):
+        return 1 if m["round"] <= 18 else 2
+    return 1 if _day(m["date"]).month >= 7 else 2
+
+
 def _fixture_key(m):
-    """Eindeutige Partie über die Saison: Gegner + Wettbewerb + Heim/Auswärts.
-    (Jede Paarung findet pro Heimrecht genau einmal statt.)"""
-    return (_norm(m["opponent"]), m.get("competition", ""), bool(m.get("isHome")))
+    """Eindeutige Partie: Gegner + Wettbewerb + Heim/Auswärts + Saisonhälfte.
+    (In der Liga findet jede Paarung pro Heimrecht einmal je Hälfte statt.)"""
+    return (_norm(m["opponent"]), m.get("competition", ""), bool(m.get("isHome")), _half(m))
 
 
 def merge(existing, incoming):

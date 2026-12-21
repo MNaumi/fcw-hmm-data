@@ -289,6 +289,50 @@ class TestSaison(unittest.TestCase):
         self.assertEqual(season_for(2027, 7), "2027-2028")
 
 
+class TestRueckrunde(unittest.TestCase):
+    """Challenge League: jede Paarung je Heimrecht einmal pro Saisonhälfte."""
+
+    def vorrunde(self):
+        return [{"id": "A1", "opponent": "FC Wil", "date": "2026-08-07T19:30:00+02:00",
+                 "isHome": True, "competition": "Challenge League",
+                 "homeScore": 5, "awayScore": 0}]
+
+    def quelle(self, datum, runde=None, wettbewerb="Challenge League"):
+        m = {"opponent": "FC Wil", "date": f"{datum}T18:00:00+01:00",
+             "isHome": True, "competition": wettbewerb}
+        if runde is not None:
+            m["round"] = runde
+        return m
+
+    def test_rueckrundenspiel_wird_angelegt(self):
+        merged, _ = merge(self.vorrunde(), [self.quelle("2027-01-23", 20)])
+        self.assertEqual(len(merged), 2)
+        self.assertEqual(merged[0]["homeScore"], 5)
+
+    def test_rueckrundenspiel_ohne_rundennummer(self):
+        merged, _ = merge(self.vorrunde(), [self.quelle("2027-01-23")])
+        self.assertEqual(len(merged), 2)
+
+    def test_rueckrundenspiel_ist_keine_verschiebung(self):
+        from update_from_thesportsdb import detect_reschedules
+        self.assertEqual(detect_reschedules(self.vorrunde(), [self.quelle("2027-01-23", 20)]), [])
+
+    def test_nachholspiel_der_vorrunde_bleibt_verschiebung(self):
+        from update_from_thesportsdb import detect_reschedules
+        inc = [self.quelle("2027-02-10", 3)]
+        self.assertEqual(len(merge(self.vorrunde(), inc)[0]), 1)
+        self.assertEqual(len(detect_reschedules(self.vorrunde(), inc)), 1)
+
+    def test_cup_wird_nicht_nach_halbserie_getrennt(self):
+        bestand = [dict(self.vorrunde()[0], competition="Schweizer Cup",
+                        date="2026-12-12T18:00:00+01:00")]
+        merged, _ = merge(bestand, [self.quelle("2027-02-10", wettbewerb="Schweizer Cup")])
+        self.assertEqual(len(merged), 1)
+
+    def test_rundennummer_aus_event(self):
+        self.assertEqual(event_to_match(tsdb_event(intRound="20"))["round"], 20)
+
+
 if __name__ == "__main__":
     unittest.main()
 
