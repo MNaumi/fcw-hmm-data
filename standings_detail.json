@@ -1,0 +1,72 @@
+{
+  "Stade Lausanne-Ouchy": {
+    "rank": 1,
+    "played": 18,
+    "points": 41,
+    "goalsFor": 37,
+    "goalsAgainst": 10
+  },
+  "FC Winterthur": {
+    "rank": 2,
+    "played": 18,
+    "points": 37,
+    "goalsFor": 42,
+    "goalsAgainst": 16
+  },
+  "Yverdon Sport": {
+    "rank": 3,
+    "played": 18,
+    "points": 33,
+    "goalsFor": 35,
+    "goalsAgainst": 21
+  },
+  "FC Wil": {
+    "rank": 4,
+    "played": 18,
+    "points": 25,
+    "goalsFor": 30,
+    "goalsAgainst": 31
+  },
+  "Neuchâtel Xamax": {
+    "rank": 5,
+    "played": 18,
+    "points": 25,
+    "goalsFor": 21,
+    "goalsAgainst": 24
+  },
+  "SC Kriens": {
+    "rank": 6,
+    "played": 18,
+    "points": 23,
+    "goalsFor": 28,
+    "goalsAgainst": 32
+  },
+  "Rapperswil-Jona": {
+    "rank": 7,
+    "played": 18,
+    "points": 19,
+    "goalsFor": 25,
+    "goalsAgainst": 36
+  },
+  "FC Aarau": {
+    "rank": 8,
+    "played": 18,
+    "points": 18,
+    "goalsFor": 22,
+    "goalsAgainst": 32
+  },
+  "Étoile Carouge": {
+    "rank": 9,
+    "played": 18,
+    "points": 17,
+    "goalsFor": 18,
+    "goalsAgainst": 26
+  },
+  "Stade Nyonnais": {
+    "rank": 10,
+    "played": 18,
+    "points": 9,
+    "goalsFor": 18,
+    "goalsAgainst": 48
+  }
+}

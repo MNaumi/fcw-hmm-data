@@ -381,6 +381,18 @@ class TestStandings(unittest.TestCase):
         ]
         self.assertEqual(compute_standings(events), {})
 
+    def test_detail_spiele_punkte_tore(self):
+        from update_from_thesportsdb import compute_table
+        events = [
+            self.liga_event("Winterthur", "Aarau", "2", "0"),
+            self.liga_event("Wil", "Aarau", "1", "1"),
+        ]
+        t = compute_table(events)
+        self.assertEqual(t["FC Winterthur"], {"rank": 1, "played": 1, "points": 3, "goalsFor": 2, "goalsAgainst": 0})
+        self.assertEqual(t["FC Aarau"]["played"], 2)
+        self.assertEqual(t["FC Aarau"]["points"], 1)
+        self.assertEqual(t["FC Aarau"]["goalsAgainst"], 3)
+
     def test_leere_saison_ergibt_leere_tabelle(self):
         from update_from_thesportsdb import compute_standings
         self.assertEqual(compute_standings([]), {})

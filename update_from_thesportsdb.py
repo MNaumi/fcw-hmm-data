@@ -238,14 +238,14 @@ def update_hinweis(path, warnings, dry_run):
     return commit_line
 
 
-def compute_standings(events):
-    """Tabelle (App-Teamname -> Rang) aus beendeten Ligaspielen.
+def compute_table(events):
+    """Tabelle (App-Teamname -> Rang, Spiele, Punkte, Tore) aus beendeten Ligaspielen.
 
     Der Gratis-Key liefert lookuptable nur gekappt (Top 5), deshalb rechnen
     wir selbst: 3 Punkte/Sieg, Tiebreak Tordifferenz, dann Tore, dann Name.
     Leer, solange noch kein Ligaspiel beendet ist.
     """
-    stats = {}  # Name -> [Punkte, Tordifferenz, Tore]
+    stats = {}  # Name -> [Punkte, Tordifferenz, Tore, Spiele, Gegentore]
     for e in events:
         if e.get("strLeague") != "Swiss Challenge League":
             continue
@@ -256,16 +256,27 @@ def compute_standings(events):
         hs, as_ = int(e["intHomeScore"]), int(e["intAwayScore"])
         home, away = map_team(e["strHomeTeam"]), map_team(e["strAwayTeam"])
         for team in (home, away):
-            stats.setdefault(team, [0, 0, 0])
+            stats.setdefault(team, [0, 0, 0, 0, 0])
         stats[home][0] += 3 if hs > as_ else 1 if hs == as_ else 0
         stats[away][0] += 3 if as_ > hs else 1 if hs == as_ else 0
         stats[home][1] += hs - as_
         stats[away][1] += as_ - hs
         stats[home][2] += hs
         stats[away][2] += as_
+        stats[home][3] += 1
+        stats[away][3] += 1
+        stats[home][4] += as_
+        stats[away][4] += hs
     ranked = sorted(stats.items(),
                     key=lambda kv: (-kv[1][0], -kv[1][1], -kv[1][2], kv[0]))
-    return {name: rank for rank, (name, _) in enumerate(ranked, start=1)}
+    return {name: {"rank": rank, "played": st[3], "points": st[0],
+                   "goalsFor": st[2], "goalsAgainst": st[4]}
+            for rank, (name, st) in enumerate(ranked, start=1)}
+
+
+def compute_standings(events):
+    """Nur Rang je Team (Name -> Rang); Format von standings.json (App und Widget)."""
+    return {name: row["rank"] for name, row in compute_table(events).items()}
 
 
 def season_for(year, month):
@@ -425,6 +436,19 @@ def update_standings(path, table, dry_run):
     return True
 
 
+def update_standings_detail(path, table, dry_run):
+    """Schreibt Rang, Spiele, Punkte, Tore je Team (für die Web-App); leer lässt die Datei unangetastet."""
+    if not table:
+        return False
+    old = json.loads(path.read_text()) if path.exists() else None
+    if old == table:
+        return False
+    print(f"standings_detail.json: aktualisiert ({len(table)} Teams)")
+    if not dry_run:
+        path.write_text(json.dumps(table, ensure_ascii=False, indent=2) + "\n")
+    return True
+
+
 def main():
     dry_run = "--dry-run" in sys.argv
     root = Path(__file__).parent
@@ -460,6 +484,8 @@ def main():
     if standings_trustworthy(full_league, league_events):
         changed |= update_standings(root / "standings.json",
                                     compute_standings(league_events), dry_run)
+        changed |= update_standings_detail(root / "standings_detail.json",
+                                           compute_table(league_events), dry_run)
     else:
         print("Tabelle: zu wenige Ligarunden abgerufen (Rate-Limit?) – "
               "unverändert, um keine unvollständige Tabelle zu schreiben.")
